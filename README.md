@@ -1,0 +1,3 @@
+# XIEL contribution art
+This repository contains synthetic contribution art and an automated daily log, not evidence of manual coding.
+Use a dedicated public repository. Configure git user.name and user.email (an email linked to your GitHub account). Commit these files before running `python art.py` to preview, then `python art.py --apply` to create local dated commits. Review and push to the default branch. Set repository Actions variables AUTHOR_NAME and AUTHOR_EMAIL for the daily workflow. Enable Actions and run manually once. Scheduled runs may be delayed or disabled by GitHub. Existing contributions and changing color thresholds can alter the art. The script does not delete existing history.

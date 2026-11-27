@@ -1,0 +1,31 @@
+name: Daily activity log
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-activity
+  cancel-in-progress: false
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record daily automated activity
+        env:
+          AUTHOR_NAME: ${{ vars.AUTHOR_NAME }}
+          AUTHOR_EMAIL: ${{ vars.AUTHOR_EMAIL }}
+        run: |
+          set -eu
+          test -n "$AUTHOR_NAME" && test -n "$AUTHOR_EMAIL"
+          git config user.name "$AUTHOR_NAME"
+          git config user.email "$AUTHOR_EMAIL"
+          day=$(TZ=Asia/Jakarta date +%F)
+          touch daily.log
+          if grep -Fxq "$day automated activity" daily.log; then exit 0; fi
+          echo "$day automated activity" >> daily.log
+          git add daily.log
+          git commit -m "Automated daily log: $day"
+          git push
